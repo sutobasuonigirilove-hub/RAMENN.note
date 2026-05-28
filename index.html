@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <link rel=窶彿con窶� href=窶�/favicon.ico窶� type=窶彿mage/x-icon窶�>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="繝ｩ繝ｼ繝｡繝ｳ蜿匁攝繝｡繝｢">
+  <meta name="theme-color" content="#f7f1e6">
+  <title>繝ｩ繝ｼ繝｡繝ｳ蜿匁攝繝｡繝｢</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fffdf8;
+      --paper-2: #f7f1e6;
+      --ink: #25201b;
+      --muted: #746b5f;
+      --line: #ded2bf;
+      --soft: #eee4d4;
+      --accent: #b73a24;
+      --accent-2: #236a64;
+      --gold: #c28a2c;
+      --shadow: 0 18px 52px rgba(60, 43, 27, .16);
+      --radius: 8px;
+      --tap: 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--paper-2);
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(183, 58, 36, .08) 0 1px, transparent 1px 100%),
+        linear-gradient(0deg, rgba(35, 106, 100, .06) 0 1px, transparent 1px 100%),
+        var(--paper-2);
+      background-size: 32px 32px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      min-height: var(--tap);
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    .app {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 0 18px;
+    }
+
+    .brand {
+      display: grid;
+      gap: 4px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 48px);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      min-height: 30px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent-2);
+      box-shadow: 0 0 0 4px rgba(35, 106, 100, .14);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .sheet,
+    .side {
+      background: rgba(255, 253, 248, .94);
+      border: 1px solid rgba(128, 101, 69, .22);
+      box-shadow: var(--shadow);
+    }
+
+    .sheet {
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .section {
+      padding: 18px;
+      border-top: 1px solid var(--soft);
+    }
+
+    .section:first-child {
+      border-top: 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fffdfa;
+      color: var(--ink);
+      outline: none;
+      transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+
+    input {
+      min-height: 52px;
+      padding: 0 14px;
+    }
+
+    textarea {
+      min-height: 210px;
+      resize: vertical;
+      padding: 14px;
+      line-height: 1.75;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(183, 58, 36, .74);
+      box-shadow: 0 0 0 4px rgba(183, 58, 36, .12);
+      background: #fff;
+    }
+
+    .address-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius);
+      padding: 0 15px;
+      color: var(--ink);
+      background: var(--soft);
+      font-weight: 850;
+      line-height: 1;
+      transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn.primary {
+      color: #fffaf0;
+      background: var(--accent);
+      box-shadow: 0 10px 24px rgba(183, 58, 36, .24);
+    }
+
+    .btn.green {
+      color: #f8fffb;
+      background: var(--accent-2);
+      box-shadow: 0 10px 24px rgba(35, 106, 100, .2);
+    }
+
+    .btn.gold {
+      color: #211708;
+      background: #e2b75d;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid var(--line);
+    }
+
+    .btn.small {
+      min-height: 38px;
+      padding: 0 11px;
+      font-size: 13px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .canvas-wrap {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fffdfa;
+    }
+
+    .canvas-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border-bottom: 1px solid var(--soft);
+      background: #fbf4e9;
+    }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 1px var(--line);
+      padding: 0;
+    }
+
+    .swatch.active {
+      box-shadow: 0 0 0 3px rgba(183, 58, 36, .35);
+    }
+
+    .pen-size {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    input[type="range"] {
+      width: 108px;
+      min-height: auto;
+      padding: 0;
+      accent-color: var(--accent);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+      background:
+        linear-gradient(#fffaf0 31px, rgba(194, 138, 44, .18) 32px),
+        #fffdfa;
+      background-size: 100% 32px;
+      touch-action: none;
+    }
+
+    .side {
+      position: sticky;
+      top: 16px;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .side-header {
+      padding: 14px;
+      background: #2c2822;
+      color: #fffaf0;
+    }
+
+    .side-header h2 {
+      font-size: 16px;
+    }
+
+    .side-body {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .memo-list {
+      display: grid;
+      gap: 8px;
+      max-height: 45vh;
+      overflow: auto;
+      padding-right: 2px;
+    }
+
+    .memo-item {
+      display: grid;
+      gap: 5px;
+      text-align: left;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px;
+      background: #fffdfa;
+      color: var(--ink);
+    }
+
+    .memo-item.active {
+      border-color: var(--accent);
+      box-shadow: inset 4px 0 0 var(--accent);
+    }
+
+    .memo-title {
+      font-weight: 900;
+      overflow-wrap: anywhere;
+    }
+
+    .memo-meta {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .empty {
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      line-height: 1.7;
+      background: rgba(255, 255, 255, .42);
+    }
+
+    .report {
+      display: none;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      max-width: min(520px, calc(100vw - 28px));
+      padding: 12px 15px;
+      border-radius: 999px;
+      color: #fffaf0;
+      background: rgba(37, 32, 27, .94);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, .2);
+      z-index: 10;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side {
+        position: static;
+      }
+
+      .memo-list {
+        max-height: 240px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        display: grid;
+      }
+
+      .status {
+        white-space: normal;
+      }
+
+      .grid,
+      .address-row {
+        grid-template-columns: 1fr;
+      }
+
+      .canvas-toolbar {
+        align-items: stretch;
+        display: grid;
+      }
+
+      canvas {
+        height: 300px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .btn.small,
+      .tools .btn {
+        width: auto;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+
+      html,
+      body {
+        background: #fff;
+      }
+
+      .app,
+      .toast {
+        display: none !important;
+      }
+
+      .report {
+        display: block;
+        color: #1d1a16;
+        font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+      }
+
+      .report-title {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        padding-bottom: 12px;
+        border-bottom: 3px solid #1d1a16;
+      }
+
+      .report-title h1 {
+        font-size: 28px;
+      }
+
+      .report-date {
+        text-align: right;
+        font-size: 12px;
+        color: #555;
+      }
+
+      .report-grid {
+        display: grid;
+        grid-template-columns: 22mm 1fr;
+        gap: 8px 12px;
+        margin: 16px 0;
+        font-size: 13px;
+      }
+
+      .report-label {
+        color: #666;
+        font-weight: 800;
+      }
+
+      .report-box {
+        border: 1px solid #cfc8bc;
+        min-height: 84mm;
+        padding: 9px;
+        white-space: pre-wrap;
+        line-height: 1.75;
+      }
+
+      .report-hand {
+        margin-top: 12px;
+        page-break-inside: avoid;
+      }
+
+      .report-hand h2 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+
+      .report-hand img {
+        width: 100%;
+        max-height: 95mm;
+        object-fit: contain;
+        border: 1px solid #cfc8bc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="eyebrow">RAMEN FIELD NOTE</div>
+        <h1>繝ｩ繝ｼ繝｡繝ｳ蜿匁攝繝｡繝｢</h1>
+      </div>
+      <div class="status" aria-live="polite"><span class="dot"></span><span id="saveStatus">譛ｪ菫晏ｭ�</span></div>
+    </header>
+
+    <div class="layout">
+      <article class="sheet">
+        <section class="section">
+          <div class="section-head">
+            <h2>蝓ｺ譛ｬ諠��ｱ</h2>
+            <div class="actions">
+              <button class="btn small ghost" type="button" id="newBtn">譁ｰ隕�</button>
+              <button class="btn small primary" type="button" id="saveBtn">菫晏ｭ�</button>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label for="shopName">蠎怜錐</label>
+              <input id="shopName" autocomplete="organization" placeholder="萓具ｼ夐ｺｺ螻� 蜿匁攝蝣�">
+            </div>
+
+            <div class="field">
+              <label for="visitedAt">蜿匁攝譌･</label>
+              <input id="visitedAt" type="date">
+            </div>
+
+            <div class="field full">
+              <label for="address">菴乗園</label>
+              <div class="address-row">
+                <input id="address" autocomplete="street-address" placeholder="菴乗園繧貞�蜉帙√∪縺溘�迴ｾ蝨ｨ蝨ｰ縺九ｉ閾ｪ蜍募�蜉�">
+                <button class="btn green" type="button" id="locateBtn">迴ｾ蝨ｨ蝨ｰ蜈･蜉�</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>TXT蜈･蜉�</h2>
+            <button class="btn small gold" type="button" id="templateBtn">鬆�岼繧定ｿｽ蜉�</button>
+          </div>
+          <div class="field">
+            <label for="textMemo">蜻ｳ繝ｻ鮗ｺ繝ｻ繧ｹ繝ｼ繝励�蜈ｷ譚舌�謗･螳｢繝ｻ謦ｮ蠖ｱ繝｡繝｢</label>
+            <textarea id="textMemo" placeholder="繧ｹ繝ｼ繝暦ｼ�&#10;鮗ｺ��&#10;蜈ｷ譚撰ｼ�&#10;蠎怜���&#10;荳險繧ｳ繝｡繝ｳ繝茨ｼ�"></textarea>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>縺ｦ縺後″縺ｫ繧�≧繧翫ｇ縺�</h2>
+            <button class="btn small ghost" type="button" id="clearCanvasBtn">豸亥悉</button>
+          </div>
+          <div class="canvas-wrap">
+            <div class="canvas-toolbar">
+              <div class="tools" aria-label="繝壹Φ濶ｲ">
+                <button class="swatch active" type="button" data-color="#25201b" style="background:#25201b" aria-label="鮟�"></button>
+                <button class="swatch" type="button" data-color="#b73a24" style="background:#b73a24" aria-label="襍､"></button>
+                <button class="swatch" type="button" data-color="#236a64" style="background:#236a64" aria-label="邱�"></button>
+              </div>
+              <label class="pen-size" for="penSize">螟ｪ縺� <input id="penSize" type="range" min="2" max="18" value="5"></label>
+            </div>
+            <canvas id="drawCanvas" aria-label="謇区嶌縺阪Γ繝｢谺�"></canvas>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="actions">
+            <button class="btn primary" type="button" id="pdfBtn">PDF繝ｬ繝昴�繝�</button>
+            <button class="btn ghost" type="button" id="exportBtn">JSON譖ｸ縺榊�縺�</button>
+            <button class="btn ghost" type="button" id="importBtn">JSON隱ｭ縺ｿ霎ｼ縺ｿ</button>
+            <input id="importFile" type="file" accept="application/json" hidden>
+          </div>
+        </section>
+      </article>
+
+      <aside class="side" aria-label="菫晏ｭ俶ｸ医∩繝｡繝｢">
+        <div class="side-header">
+          <h2>繝ｭ繝ｼ繧ｫ繝ｫ菫晏ｭ�</h2>
+        </div>
+        <div class="side-body">
+          <div class="actions">
+            <button class="btn small green" type="button" id="duplicateBtn">隍�｣ｽ</button>
+            <button class="btn small ghost" type="button" id="deleteBtn">蜑企勁</button>
+          </div>
+          <div class="memo-list" id="memoList"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <section class="report" aria-hidden="true">
+    <div class="report-title">
+      <h1 id="reportShop">繝ｩ繝ｼ繝｡繝ｳ蜿匁攝繝ｬ繝昴�繝�</h1>
+      <div class="report-date" id="reportDate"></div>
+    </div>
+    <div class="report-grid">
+      <div class="report-label">蠎怜錐</div>
+      <div id="reportName"></div>
+      <div class="report-label">菴乗園</div>
+      <div id="reportAddress"></div>
+      <div class="report-label">蜿匁攝譌･</div>
+      <div id="reportVisited"></div>
+    </div>
+    <div class="report-box" id="reportMemo"></div>
+    <div class="report-hand">
+      <h2>謇区嶌縺阪Γ繝｢</h2>
+      <img id="reportImage" alt="謇区嶌縺阪Γ繝｢">
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "ramen-field-notes-v1";
+      const $ = (id) => document.getElementById(id);
+      const elements = {
+        shopName: $("shopName"),
+        visitedAt: $("visitedAt"),
+        address: $("address"),
+        textMemo: $("textMemo"),
+        canvas: $("drawCanvas"),
+        memoList: $("memoList"),
+        saveStatus: $("saveStatus"),
+        toast: $("toast")
+      };
+
+      const ctx = elements.canvas.getContext("2d");
+      let notes = [];
+      let currentId = "";
+      let penColor = "#25201b";
+      let penSize = 5;
+      let drawing = false;
+      let lastPoint = null;
+      let autosaveTimer = 0;
+
+      function today() {
+        return new Date().toISOString().slice(0, 10);
+      }
+
+      function uid() {
+        return "note-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+      }
+
+      function showToast(message) {
+        elements.toast.textContent = message;
+        elements.toast.classList.add("show");
+        window.clearTimeout(showToast.timer);
+        showToast.timer = window.setTimeout(() => elements.toast.classList.remove("show"), 2200);
+      }
+
+      function setStatus(message) {
+        elements.saveStatus.textContent = message;
+      }
+
+      function loadNotes() {
+        try {
+          notes = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          if (!Array.isArray(notes)) notes = [];
+        } catch {
+          notes = [];
+        }
+      }
+
+      function persistNotes() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+      }
+
+      function getFormData() {
+        return {
+          id: currentId || uid(),
+          shopName: elements.shopName.value.trim(),
+          visitedAt: elements.visitedAt.value,
+          address: elements.address.value.trim(),
+          textMemo: elements.textMemo.value,
+          drawing: elements.canvas.toDataURL("image/png"),
+          updatedAt: new Date().toISOString()
+        };
+      }
+
+      function applyFormData(note) {
+        currentId = note.id;
+        elements.shopName.value = note.shopName || "";
+        elements.visitedAt.value = note.visitedAt || today();
+        elements.address.value = note.address || "";
+        elements.textMemo.value = note.textMemo || "";
+        clearCanvas(false);
+        if (note.drawing) {
+          const image = new Image();
+          image.onload = () => {
+            ctx.drawImage(image, 0, 0, elements.canvas.width, elements.canvas.height);
+          };
+          image.src = note.drawing;
+        }
+        renderList();
+        setStatus("隱ｭ縺ｿ霎ｼ縺ｿ貂医∩");
+      }
+
+      function saveCurrent({ silent = false } = {}) {
+        const data = getFormData();
+        currentId = data.id;
+        const index = notes.findIndex((note) => note.id === currentId);
+        if (index >= 0) notes[index] = data;
+        else notes.unshift(data);
+        notes.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+        persistNotes();
+        renderList();
+        setStatus("菫晏ｭ俶ｸ医∩ " + new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" }));
+        if (!silent) showToast("縺薙�iPad蜀�↓菫晏ｭ倥＠縺ｾ縺励◆");
+      }
+
+      function scheduleAutosave() {
+        setStatus("邱ｨ髮�ｸｭ");
+        window.clearTimeout(autosaveTimer);
+        autosaveTimer = window.setTimeout(() => saveCurrent({ silent: true }), 900);
+      }
+
+      function newNote() {
+        currentId = uid();
+        elements.shopName.value = "";
+        elements.visitedAt.value = today();
+        elements.address.value = "";
+        elements.textMemo.value = "";
+        clearCanvas(false);
+        renderList();
+        setStatus("譁ｰ隕上Γ繝｢");
+        showToast("譁ｰ縺励＞繝｡繝｢繧剃ｽ懈�縺励∪縺励◆");
+      }
+
+      function deleteCurrent() {
+        if (!currentId) return;
+        const note = notes.find((item) => item.id === currentId);
+        const title = note?.shopName || "縺薙�繝｡繝｢";
+        if (!confirm(title + "繧貞炎髯､縺励∪縺吶°��")) return;
+        notes = notes.filter((item) => item.id !== currentId);
+        persistNotes();
+        if (notes.length) applyFormData(notes[0]);
+        else newNote();
+        showToast("蜑企勁縺励∪縺励◆");
+      }
+
+      function duplicateCurrent() {
+        const data = getFormData();
+        data.id = uid();
+        data.shopName = data.shopName ? data.shopName + " 繧ｳ繝斐�" : "辟｡鬘後Γ繝｢ 繧ｳ繝斐�";
+        data.updatedAt = new Date().toISOString();
+        notes.unshift(data);
+        persistNotes();
+        applyFormData(data);
+        showToast("隍�｣ｽ縺励∪縺励◆");
+      }
+
+      function renderList() {
+        elements.memoList.innerHTML = "";
+        if (!notes.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent = "菫晏ｭ倥＠縺溘Γ繝｢縺ｯ縺薙％縺ｫ陦ｨ遉ｺ縺輔ｌ縺ｾ縺吶�";
+          elements.memoList.append(empty);
+          return;
+        }
+
+        for (const note of notes) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "memo-item" + (note.id === currentId ? " active" : "");
+          button.innerHTML = `
+            <span class="memo-title"></span>
+            <span class="memo-meta"></span>
+          `;
+          button.querySelector(".memo-title").textContent = note.shopName || "辟｡鬘後Γ繝｢";
+          const updated = new Date(note.updatedAt).toLocaleString("ja-JP", {
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+          button.querySelector(".memo-meta").textContent = `${note.visitedAt || "譌･莉倥↑縺�"} / ${updated}`;
+          button.addEventListener("click", () => {
+            saveCurrent({ silent: true });
+            applyFormData(note);
+          });
+          elements.memoList.append(button);
+        }
+      }
+
+      function resizeCanvas() {
+        const previous = elements.canvas.width ? elements.canvas.toDataURL("image/png") : "";
+        const rect = elements.canvas.getBoundingClientRect();
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        elements.canvas.width = Math.round(rect.width * ratio);
+        elements.canvas.height = Math.round(rect.height * ratio);
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        if (previous) {
+          const image = new Image();
+          image.onload = () => ctx.drawImage(image, 0, 0, rect.width, rect.height);
+          image.src = previous;
+        }
+      }
+
+      function canvasPoint(event) {
+        const rect = elements.canvas.getBoundingClientRect();
+        return {
+          x: event.clientX - rect.left,
+          y: event.clientY - rect.top
+        };
+      }
+
+      function startDrawing(event) {
+        event.preventDefault();
+        drawing = true;
+        lastPoint = canvasPoint(event);
+        elements.canvas.setPointerCapture(event.pointerId);
+      }
+
+      function draw(event) {
+        if (!drawing || !lastPoint) return;
+        event.preventDefault();
+        const point = canvasPoint(event);
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = penSize;
+        ctx.beginPath();
+        ctx.moveTo(lastPoint.x, lastPoint.y);
+        ctx.lineTo(point.x, point.y);
+        ctx.stroke();
+        lastPoint = point;
+      }
+
+      function stopDrawing(event) {
+        if (!drawing) return;
+        drawing = false;
+        lastPoint = null;
+        try {
+          elements.canvas.releasePointerCapture(event.pointerId);
+        } catch {}
+        scheduleAutosave();
+      }
+
+      function clearCanvas(announce = true) {
+        const rect = elements.canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        if (announce) {
+          scheduleAutosave();
+          showToast("謇区嶌縺肴ｬ�ｒ豸亥悉縺励∪縺励◆");
+        }
+      }
+
+      async function autoAddress() {
+        if (!navigator.geolocation) {
+          showToast("縺薙�繝悶Λ繧ｦ繧ｶ縺ｧ縺ｯ迴ｾ蝨ｨ蝨ｰ繧貞叙蠕励〒縺阪∪縺帙ｓ");
+          return;
+        }
+
+        $("locateBtn").disabled = true;
+        $("locateBtn").textContent = "蜿門ｾ嶺ｸｭ";
+        setStatus("迴ｾ蝨ｨ蝨ｰ繧貞叙蠕嶺ｸｭ");
+
+        navigator.geolocation.getCurrentPosition(async (position) => {
+          const { latitude, longitude } = position.coords;
+          const fallback = `邱ｯ蠎ｦ ${latitude.toFixed(6)}, 邨悟ｺｦ ${longitude.toFixed(6)}`;
+          try {
+            const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&accept-language=ja`;
+            const response = await fetch(url, { headers: { "Accept": "application/json" } });
+            if (!response.ok) throw new Error("reverse geocode failed");
+            const json = await response.json();
+            elements.address.value = json.display_name || fallback;
+            showToast("菴乗園繧定�蜍募�蜉帙＠縺ｾ縺励◆");
+          } catch {
+            elements.address.value = fallback;
+            showToast("菴乗園螟画鋤縺ｫ螟ｱ謨励＠縺溘◆繧∝ｺｧ讓吶ｒ蜈･蜉帙＠縺ｾ縺励◆");
+          } finally {
+            $("locateBtn").disabled = false;
+            $("locateBtn").textContent = "迴ｾ蝨ｨ蝨ｰ蜈･蜉�";
+            scheduleAutosave();
+          }
+        }, () => {
+          $("locateBtn").disabled = false;
+          $("locateBtn").textContent = "迴ｾ蝨ｨ蝨ｰ蜈･蜉�";
+          showToast("菴咲ｽｮ諠��ｱ縺ｮ險ｱ蜿ｯ縺悟ｿ�ｦ√〒縺�");
+          setStatus("菴咲ｽｮ諠��ｱ譛ｪ險ｱ蜿ｯ");
+        }, {
+          enableHighAccuracy: true,
+          timeout: 12000,
+          maximumAge: 60000
+        });
+      }
+
+      function addTemplate() {
+        const template = [
+          "",
+          "繧ｹ繝ｼ繝暦ｼ�",
+          "鮗ｺ��",
+          "蜈ｷ譚撰ｼ�",
+          "鬥吶ｊ��",
+          "貂ｩ蠎ｦ��",
+          "蠎怜�繝ｻ謗･螳｢��",
+          "謦ｮ蠖ｱ繧ｫ繝�ヨ��",
+          "險倅ｺ狗畑縺ｮ荳險��"
+        ].join("\n");
+        elements.textMemo.value += template;
+        elements.textMemo.focus();
+        scheduleAutosave();
+      }
+
+      function updateReport() {
+        const data = getFormData();
+        $("reportShop").textContent = data.shopName ? data.shopName + " 蜿匁攝繝ｬ繝昴�繝�" : "繝ｩ繝ｼ繝｡繝ｳ蜿匁攝繝ｬ繝昴�繝�";
+        $("reportDate").textContent = "蜃ｺ蜉帶律譎� " + new Date().toLocaleString("ja-JP");
+        $("reportName").textContent = data.shopName || "譛ｪ蜈･蜉�";
+        $("reportAddress").textContent = data.address || "譛ｪ蜈･蜉�";
+        $("reportVisited").textContent = data.visitedAt || "譛ｪ蜈･蜉�";
+        $("reportMemo").textContent = data.textMemo || "繝｡繝｢譛ｪ蜈･蜉�";
+        $("reportImage").src = data.drawing;
+      }
+
+      function printPdf() {
+        saveCurrent({ silent: true });
+        updateReport();
+        window.print();
+      }
+
+      function exportJson() {
+        saveCurrent({ silent: true });
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ramen-field-notes.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("JSON繧呈嶌縺榊�縺励∪縺励◆");
+      }
+
+      function importJson(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            if (!Array.isArray(imported)) throw new Error("invalid");
+            const normalized = imported
+              .filter((item) => item && typeof item === "object")
+              .map((item) => ({ ...item, id: item.id || uid(), updatedAt: item.updatedAt || new Date().toISOString() }));
+            notes = normalized.concat(notes);
+            persistNotes();
+            renderList();
+            if (normalized[0]) applyFormData(normalized[0]);
+            showToast("JSON繧定ｪｭ縺ｿ霎ｼ縺ｿ縺ｾ縺励◆");
+          } catch {
+            showToast("隱ｭ縺ｿ霎ｼ繧√↑縺ЙSON縺ｧ縺�");
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function bindEvents() {
+        ["input", "change"].forEach((eventName) => {
+          elements.shopName.addEventListener(eventName, scheduleAutosave);
+          elements.visitedAt.addEventListener(eventName, scheduleAutosave);
+          elements.address.addEventListener(eventName, scheduleAutosave);
+          elements.textMemo.addEventListener(eventName, scheduleAutosave);
+        });
+
+        $("saveBtn").addEventListener("click", () => saveCurrent());
+        $("newBtn").addEventListener("click", newNote);
+        $("deleteBtn").addEventListener("click", deleteCurrent);
+        $("duplicateBtn").addEventListener("click", duplicateCurrent);
+        $("locateBtn").addEventListener("click", autoAddress);
+        $("templateBtn").addEventListener("click", addTemplate);
+        $("clearCanvasBtn").addEventListener("click", () => clearCanvas(true));
+        $("pdfBtn").addEventListener("click", printPdf);
+        $("exportBtn").addEventListener("click", exportJson);
+        $("importBtn").addEventListener("click", () => $("importFile").click());
+        $("importFile").addEventListener("change", (event) => importJson(event.target.files[0]));
+
+        elements.canvas.addEventListener("pointerdown", startDrawing);
+        elements.canvas.addEventListener("pointermove", draw);
+        elements.canvas.addEventListener("pointerup", stopDrawing);
+        elements.canvas.addEventListener("pointercancel", stopDrawing);
+        elements.canvas.addEventListener("pointerleave", stopDrawing);
+
+        $("penSize").addEventListener("input", (event) => {
+          penSize = Number(event.target.value);
+        });
+
+        document.querySelectorAll(".swatch").forEach((button) => {
+          button.addEventListener("click", () => {
+            document.querySelectorAll(".swatch").forEach((item) => item.classList.remove("active"));
+            button.classList.add("active");
+            penColor = button.dataset.color;
+          });
+        });
+
+        window.addEventListener("resize", () => {
+          window.clearTimeout(resizeCanvas.timer);
+          resizeCanvas.timer = window.setTimeout(resizeCanvas, 160);
+        });
+
+        window.addEventListener("beforeunload", () => saveCurrent({ silent: true }));
+      }
+
+      function init() {
+        elements.visitedAt.value = today();
+        resizeCanvas();
+        loadNotes();
+        bindEvents();
+        if (notes.length) applyFormData(notes[0]);
+        else newNote();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
